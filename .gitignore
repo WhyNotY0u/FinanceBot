@@ -1,0 +1,17 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.db*
+*.sqlite*
+data/
+backups/
+exports/
+logs/
+private_config/
+*.private.json
+*.xlsx
+
+mini-app/node_modules/
+mini-app/dist/

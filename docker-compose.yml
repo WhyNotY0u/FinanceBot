@@ -1,0 +1,24 @@
+services:
+  bot:
+    build: .
+    env_file: .env
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 45s
+    volumes:
+      - finance-data:/app/data
+      - finance-backups:/app/backups
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,time; assert time.time()-os.stat(os.path.join(os.getenv('DATA_DIR','data'),'heartbeat')).st_mtime < 180"]
+      interval: 1m
+      start_period: 3m
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+volumes:
+  finance-data:
+  finance-backups:
