@@ -1,7 +1,7 @@
 name: Mini App
 on:
   push:
-    branches: [feature/mini-app, main, master]
+    branches: [feature/mini-app, feature/christmas-wonderland, main, master]
     paths: ['mini-app/**', '.github/workflows/mini-app.yml']
   workflow_dispatch:
     inputs:

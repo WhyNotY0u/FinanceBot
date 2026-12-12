@@ -8,6 +8,7 @@ export interface Cloud {
   getKeys(cb: (error: string | null, keys: string[]) => void): void
 }
 export interface Telegram {
+  isActive?: boolean
   CloudStorage?: Cloud
   initData: string
   colorScheme: 'light' | 'dark'
