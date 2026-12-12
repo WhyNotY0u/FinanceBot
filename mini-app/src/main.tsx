@@ -4,6 +4,7 @@ import { ArrowDown, ArrowLeftRight, ArrowUp, BarChart3, CalendarDays, ChevronRig
 import { Store, type State } from './cloud'
 import { allocations, applyOperation, balances, checkLedger, closeMonths, confirmPayment, labels, money, monthStart, payNames, reverse, schedule, sum, today, validDay, type Ledger, type Row, type Tables } from './ledger'
 import './style.css'
+import { BackupPanel } from './BackupPanel'
 
 const Analytics = lazy(() => import('./Analytics'))
 
@@ -35,6 +36,7 @@ function App() {
   const [draft,setDraft] = useState<Draft>()
   const [review,setReview] = useState<Review>()
   const [pendingImport,setPendingImport] = useState<Ledger>()
+  const [exportLedger,setExportLedger] = useState<Ledger>()
   const lock = useRef(false)
   const fileInput = useRef<HTMLInputElement>(null)
   const day = today()
@@ -163,12 +165,7 @@ function App() {
   }
   const openFile = () => fileInput.current?.click()
   function download(ledger: Ledger) {
-    const url = URL.createObjectURL(new Blob([JSON.stringify(ledger)],{type:'application/json'}))
-    const link = document.createElement('a')
-    link.href = url
-    link.download = 'myfinance-'+day+'.private.json'
-    link.click()
-    setTimeout(() => URL.revokeObjectURL(url),30000)
+    setExportLedger(structuredClone(ledger))
   }
   const next = t?.payments.find(p => p.status === 'pending' && p.due >= day) ??
     t?.payments.find(p => p.status === 'pending')
@@ -248,6 +245,9 @@ function App() {
       <dl>{Object.entries(review.entries).map(([key,value]) => <div className="spread" key={key}><dt>{name(key)}</dt><dd>{signed(value,display)}</dd></div>)}</dl>
       {alert && <p className="warning" role="alert">{alert}</p>}
       <button className="primary" disabled={blocked} onClick={() => void saveReview(review)}>Записать операцию</button>
+    </Sheet>}
+    {exportLedger && <Sheet close={() => setExportLedger(undefined)}>
+      <BackupPanel ledger={exportLedger} day={day}/>
     </Sheet>}
     {pendingImport && <Sheet close={() => setPendingImport(undefined)}>
       <h2>{state?.ledger?'Восстановить журнал':'Импортировать журнал'}</h2>
