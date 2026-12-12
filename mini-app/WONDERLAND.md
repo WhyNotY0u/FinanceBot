@@ -1,6 +1,6 @@
 # Christmas Wonderland — design review
 
-This implementation lives on `feature/christmas-wonderland`. It must not be deployed to the main Pages site before the user's design approval. A branch push runs verification only; no deployment workflow is dispatched as part of review.
+The user approved this design and publication. Application release `bae4682` was fast-forwarded from `feature/christmas-wonderland` to `main` and published to https://whynoty0u.github.io/FinanceBot/ by workflow 48969136517. Main CI 48969101163 (including Docker and Alembic) and Mini App verification 48969101142 passed. Subsequent documentation commits do not require a new deployment. The isolated local preview below remains available for future visual changes and uses only synthetic data.
 
 ## Local interactive preview
 
